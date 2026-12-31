@@ -1,0 +1,2489 @@
+/* ==========================================================================
+   CÔ LOAN DẠY TOÁN — IELTS Online Tests (IOT) Inspired EdTech Design System
+   Exact IOT Palette: Navy #294563 | Cyan #32B4C8 | Ice #D6F0F4 | Amber #F9A95A
+   Skill Pills: Green #37854D | Cyan #268695 | Amber #F9A95A | Rose #C76378
+   Fonts: Montserrat (Display/Buttons) + Nunito (Body/UI)
+   Soft GPU-Accelerated Animations + 100% Responsive (360px+ to 1440px+)
+   ========================================================================== */
+
+:root {
+  --iot-navy: #294563;
+  --iot-navy-dark: #172636;
+  --iot-navy-mid: #3a5a7c;
+
+  --iot-cyan: #32b4c8;
+  --iot-cyan-dark: #268695;
+  --iot-ice: #d6f0f4;
+  --iot-ice-soft: #eef8fa;
+  --iot-sky: #b6e5ee;
+
+  --iot-amber: #f9a95a;
+  --iot-amber-dark: #d9822b;
+  --iot-amber-light: #fff3e3;
+
+  --iot-green: #37854d;
+  --iot-green-light: #e3f4e8;
+
+  --iot-rose: #c76378;
+  --iot-rose-light: #fce6eb;
+
+  --white: #ffffff;
+  --ink-900: #213447;
+  --ink-700: #3d5166;
+  --ink-600: #5a6d80;
+  --ink-500: #7b8c9e;
+  --border-soft: #dce6ef;
+
+  --grad-navy: linear-gradient(180deg, #294563 0%, #172636 100%);
+  --grad-cyan: linear-gradient(180deg, #33b2c7 0%, #268695 100%);
+  --grad-amber: linear-gradient(180deg, #faa859 0%, #df832a 100%);
+  --grad-green: linear-gradient(180deg, #37854d 0%, #265a35 100%);
+  --grad-rose: linear-gradient(180deg, #c86478 0%, #954b5a 100%);
+
+  --shadow-xs: 0 4px 14px rgba(41, 69, 99, 0.06);
+  --shadow-sm: 0 8px 22px rgba(41, 69, 99, 0.09);
+  --shadow-md: 0 14px 36px rgba(41, 69, 99, 0.12);
+  --shadow-lg: 0 22px 48px rgba(23, 38, 54, 0.16);
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 34px;
+  --radius-pill: 999px;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-max: 1200px;
+  --font-display: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink-900);
+  background: var(--white);
+  line-height: 1.65;
+  overflow-x: hidden;
+  padding-bottom: 84px;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section,
+section[id] {
+  scroll-margin-top: 126px;
+}
+
+.section {
+  padding: 78px 0;
+  position: relative;
+}
+
+.section--soft {
+  background: linear-gradient(180deg, #f6fbfc 0%, #ffffff 100%);
+}
+
+/* ==========================================================================
+   PROGRESS BAR & SCROLL REVEAL
+   ========================================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--iot-cyan), var(--iot-amber));
+  z-index: 150;
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.68s var(--ease-soft), transform 0.68s var(--ease-soft);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal][data-delay="1"] { transition-delay: 0.06s; }
+[data-reveal][data-delay="2"] { transition-delay: 0.13s; }
+[data-reveal][data-delay="3"] { transition-delay: 0.2s; }
+[data-reveal][data-delay="4"] { transition-delay: 0.27s; }
+
+/* ==========================================================================
+   TYPOGRAPHY & IOT HEADINGS
+   ========================================================================== */
+.section-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 46px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.1vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--iot-navy);
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+.section-title strong,
+.text-cyan {
+  color: var(--iot-cyan);
+  font-weight: 800;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--ink-600);
+}
+
+/* Signature IOT Horizontal Cyan Flanked Caption */
+.section-caption {
+  font-size: 0.98rem;
+  color: var(--ink-600);
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.section-caption--hz {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  max-width: 760px;
+}
+
+.section-caption--hz::before,
+.section-caption--hz::after {
+  content: "";
+  height: 1.5px;
+  width: 48px;
+  background: linear-gradient(90deg, transparent, var(--iot-cyan));
+  flex-shrink: 0;
+}
+
+.section-caption--hz::after {
+  background: linear-gradient(90deg, var(--iot-cyan), transparent);
+}
+
+.iot-eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--iot-cyan-dark);
+  margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   IOT SIGNATURE PILL BUTTONS (Navy/Cyan Pill + Circular Arrow Badge)
+   ========================================================================== */
+.iot-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-soft), box-shadow 0.25s ease, filter 0.25s ease;
+  text-align: center;
+}
+
+.iot-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.24) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.65s var(--ease-soft);
+  pointer-events: none;
+}
+
+.iot-btn:hover::after { transform: translateX(120%); }
+.iot-btn:hover { transform: translateY(-2px); }
+.iot-btn:active { transform: translateY(0); }
+
+.iot-btn--navy {
+  background: var(--grad-navy);
+  color: var(--white);
+  box-shadow: 0 10px 24px rgba(41, 69, 99, 0.28);
+}
+
+.iot-btn--navy .iot-btn__arrow {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--white);
+}
+
+.iot-btn--cyan {
+  background: var(--grad-cyan);
+  color: var(--white);
+  box-shadow: 0 10px 24px rgba(38, 134, 149, 0.28);
+}
+
+.iot-btn--cyan .iot-btn__arrow {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--white);
+}
+
+.iot-btn--amber {
+  background: var(--grad-amber);
+  color: var(--white);
+  box-shadow: 0 10px 24px rgba(249, 169, 90, 0.36);
+}
+
+.iot-btn--outline {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--iot-navy);
+  border: 1.5px solid #8aa4be;
+}
+
+.iot-btn--outline:hover {
+  border-color: var(--iot-cyan);
+  color: var(--iot-cyan-dark);
+}
+
+.iot-btn--outline .iot-btn__arrow {
+  background: var(--iot-ice-soft);
+  color: var(--iot-navy);
+}
+
+.iot-btn__arrow {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.92rem;
+  line-height: 1;
+  transition: transform 0.25s var(--ease-soft);
+}
+
+.iot-btn:hover .iot-btn__arrow {
+  transform: translate(2px, -2px);
+}
+
+.iot-btn--full { width: 100%; }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.center-cta {
+  text-align: center;
+  margin-top: 34px;
+}
+
+/* ==========================================================================
+   1. DUAL-TIER IOT HEADER (White Utility Bar + #294563 Navy Navbar)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  box-shadow: 0 4px 18px rgba(41, 69, 99, 0.07);
+}
+
+.header-top {
+  background: var(--white);
+  padding: 12px 0;
+}
+
+.header-top__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--grad-navy);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px rgba(41, 69, 99, 0.2);
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--iot-navy);
+  line-height: 1.15;
+}
+
+.brand__name span {
+  color: var(--iot-cyan);
+}
+
+.brand__tagline {
+  font-size: 0.78rem;
+  color: var(--ink-500);
+  font-weight: 600;
+}
+
+.header-top__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iot-amber-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--iot-amber);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.iot-amber-pill:hover {
+  background: #ffba6b;
+  transform: translateY(-1px);
+}
+
+.iot-count-badge {
+  background: #f46666;
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+}
+
+.header-contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-soft);
+  background: var(--iot-ice-soft);
+  color: var(--iot-navy);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  white-space: nowrap;
+}
+
+.header-contact-pill:hover {
+  border-color: var(--iot-cyan);
+  background: var(--iot-ice);
+}
+
+.header-contact-pill svg { color: var(--iot-cyan-dark); }
+
+/* Solid Navy Menu Bar (#294563) */
+.main-nav {
+  background: var(--iot-navy);
+  color: var(--white);
+}
+
+.main-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+
+.main-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+  justify-content: center;
+  padding: 7px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.main-nav__links::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-link {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+  padding: 7px 11px;
+  border-radius: var(--radius-pill);
+  transition: background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+}
+
+.nav-link--rose {
+  background: var(--iot-rose);
+  color: var(--white);
+}
+
+.nav-link--rose:hover { background: #d87489; }
+
+.nav-link--amber {
+  background: var(--iot-amber);
+  color: var(--iot-navy-dark);
+}
+
+.nav-link--amber:hover { background: #ffbc73; color: var(--iot-navy-dark); }
+
+/* ==========================================================================
+   2. HERO (Soft Ice-Cyan Wash + Concentric Rings + Two-Tone H1 + Split)
+   ========================================================================== */
+.hero {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(50, 180, 200, 0.22) 0%, rgba(214, 240, 244, 0.45) 38%, rgba(255, 255, 255, 1) 82%);
+  padding: 50px 0 68px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__bg-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(50, 180, 200, 0.16);
+  left: 50%;
+  top: -120px;
+  transform: translateX(-50%);
+  animation: ringBreathe 14s ease-in-out infinite alternate;
+}
+
+.hero-ring--1 { width: 740px; height: 740px; }
+.hero-ring--2 { width: 1080px; height: 1080px; animation-delay: -5s; border-color: rgba(41, 69, 99, 0.07); }
+
+@keyframes ringBreathe {
+  0% { transform: translateX(-50%) scale(0.98); opacity: 0.7; }
+  100% { transform: translateX(-50%) scale(1.04); opacity: 1; }
+}
+
+.math-float {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--iot-cyan-dark);
+  opacity: 0.08;
+  user-select: none;
+  animation: floatGentle 16s ease-in-out infinite alternate;
+}
+
+.math-float--1 { font-size: 4rem; top: 8%; left: 5%; }
+.math-float--2 { font-size: 3.1rem; top: 58%; left: 3%; animation-delay: -4s; }
+.math-float--3 { font-size: 3.4rem; top: 10%; right: 6%; animation-delay: -6s; }
+.math-float--4 { font-size: 3rem; bottom: 16%; right: 4%; animation-delay: -2s; }
+.math-float--5 { font-size: 2.2rem; top: 26%; left: 16%; animation-delay: -8s; }
+
+@keyframes floatGentle {
+  0% { transform: translateY(0) rotate(-4deg); }
+  100% { transform: translateY(-18px) rotate(5deg); }
+}
+
+.hero__head {
+  text-align: center;
+  max-width: 880px;
+  margin: 0 auto 38px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero__eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  border: 1px solid rgba(50, 180, 200, 0.35);
+  color: var(--iot-navy);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 18px;
+}
+
+.dot-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--iot-cyan);
+  box-shadow: 0 0 0 4px rgba(50, 180, 200, 0.25);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.7vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--iot-navy);
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.hero__subtitle {
+  font-size: 1.05rem;
+  color: var(--ink-700);
+  max-width: 720px;
+  margin: 0 auto 24px;
+}
+
+.hero__cta-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero__showcase-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 30px;
+  align-items: stretch;
+}
+
+/* Wide Rounded Teacher Card + IOT Frosted Glass Overlays */
+.hero-visual-card {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 4px solid var(--white);
+  background: var(--iot-ice-soft);
+  display: flex;
+}
+
+.hero-visual-card__media {
+  position: relative;
+  width: 100%;
+  min-height: 460px;
+}
+
+.hero-visual-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  transition: transform 0.7s var(--ease-soft);
+}
+
+.hero-visual-card:hover .hero-visual-card__media img {
+  transform: scale(1.03);
+}
+
+.hero-visual-card__gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(23, 38, 54, 0.08) 0%, rgba(23, 38, 54, 0.14) 55%, rgba(23, 38, 54, 0.72) 100%);
+}
+
+.glass-badge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 15px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-sm);
+}
+
+.glass-badge--top {
+  top: 18px;
+  left: 18px;
+}
+
+.glass-badge__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--grad-amber);
+  color: var(--white);
+  font-size: 1rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.glass-badge__title {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--iot-navy);
+}
+
+.glass-badge__sub {
+  font-size: 0.75rem;
+  color: var(--ink-600);
+}
+
+.hero-visual-card__stats {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.glass-stat {
+  border-radius: 16px;
+  padding: 12px 10px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  color: var(--white);
+}
+
+.glass-stat__num {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.glass-stat__label {
+  font-size: 0.75rem;
+  opacity: 0.92;
+  margin-top: 2px;
+}
+
+/* Lead Form Card */
+.lead-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px 26px;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lead-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--iot-ice-soft);
+  border: 1px solid rgba(50, 180, 200, 0.35);
+  color: var(--iot-navy);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 13px 6px 8px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 12px;
+  align-self: flex-start;
+}
+
+.starburst-mini {
+  background: var(--iot-amber);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.lead-card__title {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--iot-navy);
+  margin-bottom: 5px;
+}
+
+.lead-card__sub {
+  font-size: 0.89rem;
+  color: var(--ink-600);
+  margin-bottom: 16px;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--iot-navy);
+  margin-bottom: 5px;
+}
+
+.req { color: #dd1804; }
+
+.form-control {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid #cfd9e4;
+  background: #fbfdff;
+  color: var(--ink-900);
+  font-size: 0.92rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--iot-cyan);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(50, 180, 200, 0.16);
+}
+
+.form-control.is-highlighted {
+  border-color: var(--iot-amber);
+  box-shadow: 0 0 0 4px rgba(249, 169, 90, 0.3);
+}
+
+.lead-card__trust {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--ink-500);
+  text-align: center;
+}
+
+/* ==========================================================================
+   3. IOT 4-STEP ROADMAP (Skewed Cyan Badge + Layered Soft Cards)
+   ========================================================================== */
+.iot-step-heading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.iot-skew-num {
+  display: inline-grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  background: var(--grad-cyan);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 900;
+  border-radius: 14px;
+  transform: rotate(-6deg);
+  box-shadow: 0 10px 22px rgba(50, 180, 200, 0.32);
+}
+
+.goal-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.goal-card {
+  background: linear-gradient(165deg, #ffffff 0%, #eff9fb 100%);
+  border: 1px solid rgba(50, 180, 200, 0.25);
+  border-radius: 22px;
+  padding: 26px 22px;
+  box-shadow: 0 8px 22px rgba(41, 69, 99, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.3s var(--ease-soft), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.goal-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 34px rgba(41, 69, 99, 0.13);
+  border-color: var(--iot-cyan);
+}
+
+.goal-card__num {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 1.5px solid var(--iot-cyan);
+  color: var(--iot-cyan);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 14px rgba(50, 180, 200, 0.16);
+}
+
+.goal-card__title {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--iot-navy);
+  line-height: 1.32;
+}
+
+.goal-card__title span {
+  display: block;
+  color: var(--iot-cyan-dark);
+  font-size: 0.92rem;
+  margin-top: 2px;
+}
+
+.goal-card__desc {
+  font-size: 0.9rem;
+  color: var(--ink-600);
+  flex-grow: 1;
+}
+
+.goal-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+}
+
+.chip {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.chip--green { background: var(--iot-green-light); color: var(--iot-green); }
+.chip--cyan { background: var(--iot-ice); color: var(--iot-cyan-dark); }
+.chip--amber { background: var(--iot-amber-light); color: var(--iot-amber-dark); }
+.chip--rose { background: var(--iot-rose-light); color: var(--iot-rose); }
+
+/* ==========================================================================
+   4. LATEST FREE MATERIALS (IOT Signature Tilted #D6F0F4 Backdrop)
+   ========================================================================== */
+.materials-section {
+  padding: 54px 0 74px;
+}
+
+.materials-wrapper {
+  position: relative;
+  padding: 52px 34px 48px;
+}
+
+.materials-wrapper__tilt {
+  position: absolute;
+  inset: 0;
+  background: var(--iot-ice);
+  border-radius: 38px;
+  transform: rotate(1.3deg);
+  z-index: 0;
+}
+
+.materials-content {
+  position: relative;
+  z-index: 2;
+}
+
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.material-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s var(--ease-soft), box-shadow 0.3s ease;
+}
+
+.material-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.material-card__cover {
+  position: relative;
+  padding: 20px 18px;
+  color: var(--white);
+  min-height: 146px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.material-card__cover--cyan { background: var(--grad-cyan); }
+.material-card__cover--amber { background: var(--grad-amber); }
+.material-card__cover--green { background: var(--grad-green); }
+.material-card__cover--rose { background: var(--grad-rose); }
+
+.material-card__tag {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.22);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  align-self: flex-start;
+}
+
+.material-card__badge-star {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--iot-amber);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 5px 9px;
+  border-radius: 10px;
+  transform: rotate(7deg);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+}
+
+.material-card__icon-art {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  opacity: 0.94;
+  margin-top: 8px;
+}
+
+.material-card__sub {
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+.material-card__body {
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.material-card__body h3 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--iot-navy);
+  line-height: 1.38;
+}
+
+.material-card__rating {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.78rem;
+  color: var(--ink-500);
+}
+
+.stars {
+  color: var(--iot-amber);
+  letter-spacing: 1px;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   5. COURSES / LIVE-LESSON STYLE COLOR-CODED CARDS + FILTER PILLS
+   ========================================================================== */
+.course-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.filter-pill {
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-soft);
+  background: var(--white);
+  color: var(--iot-navy);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-soft);
+}
+
+.filter-pill:hover {
+  border-color: var(--iot-cyan);
+  transform: translateY(-1px);
+}
+
+.filter-pill.is-active {
+  background: var(--iot-navy);
+  border-color: var(--iot-navy);
+  color: var(--white);
+  box-shadow: 0 8px 18px rgba(41, 69, 99, 0.22);
+}
+
+.filter-pill--amber.is-active { background: var(--iot-amber-dark); border-color: var(--iot-amber-dark); }
+.filter-pill--green.is-active { background: var(--iot-green); border-color: var(--iot-green); }
+.filter-pill--cyan.is-active { background: var(--iot-cyan-dark); border-color: var(--iot-cyan-dark); }
+.filter-pill--rose.is-active { background: var(--iot-rose); border-color: var(--iot-rose); }
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.course-card {
+  background: var(--white);
+  border: 1px solid var(--border-soft);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s var(--ease-soft), box-shadow 0.3s ease;
+}
+
+.course-card.is-hidden {
+  display: none;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.course-card--featured-border {
+  border: 2px solid rgba(249, 169, 90, 0.7);
+}
+
+.course-card--navy {
+  background: linear-gradient(165deg, #294563 0%, #172636 100%);
+  color: var(--white);
+  border-color: var(--iot-navy);
+}
+
+.course-card__head {
+  position: relative;
+  padding: 20px 20px 22px;
+  color: var(--white);
+  min-height: 118px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.course-card__head--amber { background: linear-gradient(135deg, #f9a95a 0%, #d97e2a 100%); }
+.course-card__head--green { background: linear-gradient(135deg, #3b8d53 0%, #276037 100%); }
+.course-card__head--cyan { background: linear-gradient(135deg, #33b2c7 0%, #237c8b 100%); }
+.course-card__head--rose { background: linear-gradient(135deg, #c86478 0%, #994657 100%); }
+.course-card__head--navy { background: linear-gradient(135deg, #34567a 0%, #1c324a 100%); }
+
+.course-card__head-title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  margin-top: 12px;
+  opacity: 0.96;
+}
+
+.course-card__img-head {
+  position: relative;
+  height: 136px;
+  overflow: hidden;
+}
+
+.course-card__img-head img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-soft);
+}
+
+.course-card:hover .course-card__img-head img { transform: scale(1.05); }
+
+.course-card__img-pill {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+}
+
+.skill-pill {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.24);
+  color: var(--white);
+  backdrop-filter: blur(4px);
+}
+
+.skill-pill--teal {
+  background: var(--iot-navy);
+  color: var(--white);
+}
+
+.starburst-badge {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: var(--white);
+  color: var(--iot-amber-dark);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 5px 10px;
+  border-radius: 12px;
+  transform: rotate(6deg);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.14);
+}
+
+.course-card__body {
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.course-card__title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--iot-navy);
+  line-height: 1.38;
+  margin-bottom: 12px;
+}
+
+.course-card--navy .course-card__title { color: var(--white); }
+
+.course-teacher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-700);
+  margin-bottom: 14px;
+}
+
+.course-card--navy .course-teacher { color: rgba(255, 255, 255, 0.88); }
+
+.course-teacher img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.mini-tag {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--iot-ice-soft);
+  color: var(--iot-cyan-dark);
+}
+
+.mini-tag--light {
+  background: rgba(249, 169, 90, 0.22);
+  color: #ffd099;
+}
+
+.course-bullets {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 0.87rem;
+  color: var(--ink-600);
+  margin-bottom: 18px;
+  flex-grow: 1;
+}
+
+.course-card--navy .course-bullets { color: rgba(255, 255, 255, 0.82); }
+
+.course-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.course-bullets li::before {
+  content: "✓";
+  color: var(--iot-cyan);
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.course-card--navy .course-bullets li::before { color: var(--iot-amber); }
+
+.course-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-soft);
+  margin-bottom: 14px;
+}
+
+.course-card--navy .course-price-row { border-top-color: rgba(255, 255, 255, 0.14); }
+
+.course-price {
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  font-weight: 800;
+  color: var(--iot-navy);
+}
+
+.course-price--amber { color: #ffd099; }
+
+.course-price-old {
+  font-size: 0.84rem;
+  color: var(--ink-500);
+  text-decoration: line-through;
+  margin-left: 6px;
+}
+
+.course-card--navy .course-price-old { color: rgba(255, 255, 255, 0.55); }
+
+.course-mode {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--iot-cyan-dark);
+}
+
+.course-card--navy .course-mode { color: #a8e4ee; }
+
+/* ==========================================================================
+   6. VIDEO DEMO 9:16 + IOT BREAKTHROUGH CURVE BAND
+   ========================================================================== */
+.breakthrough-section {
+  padding: 36px 0 72px;
+}
+
+.breakthrough-card {
+  background: linear-gradient(105deg, #d6f0f4 0%, #eef8fa 62%, #ffffff 100%);
+  border: 1px solid rgba(50, 180, 200, 0.25);
+  border-radius: 32px;
+  padding: 38px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 42px;
+  align-items: center;
+}
+
+.shorts-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.shorts-phone-frame {
+  position: relative;
+  width: 100%;
+  max-width: 290px;
+  aspect-ratio: 9 / 16;
+  border-radius: 26px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--iot-navy-dark);
+  border: 6px solid var(--iot-navy);
+  box-shadow: 0 20px 42px rgba(41, 69, 99, 0.24);
+  transition: transform 0.35s var(--ease-soft);
+}
+
+.shorts-phone-frame:hover { transform: translateY(-4px); }
+
+.shorts-phone-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-soft);
+}
+
+.shorts-phone-frame:hover img { transform: scale(1.03); }
+
+.shorts-phone-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.demo-thumb__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(23, 38, 54, 0.05) 0%, rgba(23, 38, 54, 0.38) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.play-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--iot-cyan-dark);
+  display: grid;
+  place-items: center;
+  animation: pulseHalo 2.6s ease-in-out infinite;
+}
+
+@keyframes pulseHalo {
+  0%, 100% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.28); }
+  50% { box-shadow: 0 0 0 18px rgba(50, 180, 200, 0.24); }
+}
+
+.play-caption {
+  background: rgba(23, 38, 54, 0.78);
+  color: var(--white);
+  font-size: 0.77rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.shorts-preview-card {
+  width: 100%;
+  height: 100%;
+  padding: 24px 18px;
+  background: var(--grad-navy);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: panelFade 0.35s var(--ease-soft);
+}
+
+.shorts-preview-card__badge {
+  display: inline-block;
+  align-self: flex-start;
+  background: rgba(50, 180, 200, 0.24);
+  color: #a8edf7;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.shorts-preview-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  margin: 10px 0;
+}
+
+.shorts-preview-card ul {
+  list-style: none;
+  display: grid;
+  gap: 9px;
+  font-size: 0.82rem;
+  margin: 8px 0 auto;
+}
+
+.shorts-preview-card li {
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  padding: 9px 10px;
+}
+
+.shorts-yt-link {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--iot-navy);
+}
+
+.shorts-yt-link:hover { color: var(--iot-cyan-dark); text-decoration: underline; }
+
+.breakthrough-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.starburst-big {
+  width: 82px;
+  height: 82px;
+  border-radius: 24px;
+  background: var(--grad-amber);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transform: rotate(-6deg);
+  box-shadow: 0 12px 24px rgba(249, 169, 90, 0.36);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.starburst-big span {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 900;
+}
+
+.starburst-big small {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.progress-chart-box {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 16px 20px 14px;
+  border: 1px solid rgba(50, 180, 200, 0.25);
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-xs);
+}
+
+.progress-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.progress-path {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  transition: stroke-dashoffset 1.4s var(--ease-soft);
+}
+
+.breakthrough-card.is-visible .progress-path {
+  stroke-dashoffset: 0;
+}
+
+.progress-milestones {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--ink-600);
+  margin-top: 4px;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.compare-box {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 15px 16px;
+  border: 1.5px solid var(--border-soft);
+}
+
+.compare-box--old { border-color: rgba(199, 99, 120, 0.3); }
+.compare-box--new { border-color: var(--iot-cyan); box-shadow: 0 8px 18px rgba(50, 180, 200, 0.12); }
+
+.compare-box__label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.compare-box--old .compare-box__label { color: var(--iot-rose); }
+.compare-box--new .compare-box__label { color: var(--iot-cyan-dark); }
+
+.compare-box__price {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--iot-navy);
+  margin-bottom: 4px;
+}
+
+.compare-box--old .compare-box__price { color: var(--ink-500); text-decoration: line-through; }
+
+.compare-box__note { font-size: 0.82rem; color: var(--ink-600); }
+
+/* ==========================================================================
+   7. STUDENT FEEDBACK SHOWCASE (Exact IOT #B6E5EE Rounded Box + Watermark)
+   ========================================================================== */
+.feedback-section {
+  padding-top: 44px;
+}
+
+.feedback-rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--iot-ice-soft);
+  border: 1px solid rgba(50, 180, 200, 0.35);
+  color: var(--iot-navy);
+  font-size: 0.84rem;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.feedback-showcase {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #c6ebf2 0%, #dcf2f6 52%, #bfe8f0 100%);
+  border-radius: 34px;
+  padding: 36px 32px 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.feedback-watermark {
+  position: absolute;
+  top: 22px;
+  right: -20px;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 11vw, 9.5rem);
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.38);
+  transform: rotate(-10deg);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+.feedback-tabs {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+
+.fb-tab {
+  padding: 9px 17px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(41, 69, 99, 0.14);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--iot-navy);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.24s var(--ease-soft);
+}
+
+.fb-tab:hover { background: var(--white); transform: translateY(-1px); }
+
+.fb-tab.is-active {
+  background: var(--iot-navy);
+  border-color: var(--iot-navy);
+  color: var(--white);
+  box-shadow: 0 8px 18px rgba(41, 69, 99, 0.22);
+}
+
+.feedback-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.fb-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 22px 22px 20px;
+  box-shadow: 0 8px 22px rgba(41, 69, 99, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  transition: transform 0.28s var(--ease-soft), box-shadow 0.28s ease;
+  animation: panelFade 0.35s var(--ease-soft);
+}
+
+.fb-card.is-hidden { display: none; }
+
+.fb-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(41, 69, 99, 0.14);
+}
+
+.fb-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fb-stars {
+  color: var(--iot-amber);
+  font-size: 0.96rem;
+  letter-spacing: 1px;
+}
+
+.fb-score-badge {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--iot-ice);
+  color: var(--iot-cyan-dark);
+}
+
+.fb-score-badge--amber { background: var(--iot-amber-light); color: var(--iot-amber-dark); }
+.fb-score-badge--green { background: var(--iot-green-light); color: var(--iot-green); }
+.fb-score-badge--rose { background: var(--iot-rose-light); color: var(--iot-rose); }
+
+.fb-quote {
+  font-size: 0.92rem;
+  color: var(--ink-700);
+  line-height: 1.65;
+  flex-grow: 1;
+}
+
+.fb-author {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.fb-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fb-avatar--cyan { background: var(--grad-cyan); }
+.fb-avatar--amber { background: var(--grad-amber); }
+.fb-avatar--green { background: var(--grad-green); }
+.fb-avatar--rose { background: var(--grad-rose); }
+.fb-avatar--navy { background: var(--grad-navy); }
+
+.fb-name {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--iot-navy);
+}
+
+.fb-meta {
+  font-size: 0.77rem;
+  color: var(--ink-500);
+}
+
+/* Smooth Scrolling Quick-Quote Strip */
+.chat-marquee {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  padding: 6px 0 12px;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.chat-marquee__track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.chat-marquee:hover .chat-marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.chat-pill {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: var(--radius-pill);
+  padding: 9px 18px;
+  font-size: 0.84rem;
+  color: var(--iot-navy);
+  box-shadow: var(--shadow-xs);
+  white-space: nowrap;
+}
+
+.feedback-note {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--ink-600);
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   8. TUTOR SHOWCASE + GLASS STATS BANNER (IOT Style)
+   ========================================================================== */
+.tutor-showcase {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 34px;
+}
+
+.tutor-card {
+  background: var(--iot-ice-soft);
+  border: 1px solid #e4eef4;
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: 0 10px 28px rgba(41, 69, 99, 0.1);
+}
+
+.tutor-card__photo {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+
+.tutor-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.tutor-card__name-pill {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  background: rgba(41, 69, 99, 0.92);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(6px);
+}
+
+.tutor-card__caption {
+  font-size: 0.76rem;
+  color: var(--ink-500);
+  text-align: center;
+  margin-top: 10px;
+}
+
+.tutor-role-badge {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--iot-cyan-dark);
+  background: var(--iot-ice-soft);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 14px;
+}
+
+.tutor-quote {
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--iot-navy);
+  border-left: 4px solid var(--iot-cyan);
+  padding: 10px 18px;
+  background: var(--iot-ice-soft);
+  border-radius: 0 14px 14px 0;
+  margin-bottom: 20px;
+}
+
+.tutor-credentials {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.tutor-credentials li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: var(--ink-700);
+}
+
+.cred-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--iot-cyan);
+  margin-top: 8px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4px rgba(50, 180, 200, 0.2);
+}
+
+.core-values-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cv-pill {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  border: 1.5px solid var(--iot-ice);
+  color: var(--iot-navy);
+}
+
+/* IOT Glassmorphism Stats Banner */
+.stats-banner {
+  background: linear-gradient(135deg, #294563 0%, #268695 100%);
+  border-radius: 26px;
+  padding: 26px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.stats-banner__item {
+  border-radius: 18px;
+  padding: 20px 18px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(12px);
+  color: var(--white);
+}
+
+.stats-banner__num {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #ffe0b8;
+  margin-bottom: 4px;
+}
+
+.stats-banner__label {
+  font-size: 0.86rem;
+  opacity: 0.94;
+}
+
+/* ==========================================================================
+   9. IOT ASYMMETRIC 2-COLUMN FAQ
+   ========================================================================== */
+.faq-split {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.faq-giant-title {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 7vw, 6rem);
+  font-weight: 900;
+  line-height: 0.95;
+  color: var(--iot-navy);
+  margin-bottom: 14px;
+  letter-spacing: -0.04em;
+}
+
+.faq-giant-title span { color: var(--iot-cyan); }
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faq-item.is-open {
+  border-color: var(--iot-cyan);
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 18px 22px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--iot-navy);
+  cursor: pointer;
+}
+
+.faq-plus {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--iot-ice-soft);
+  color: var(--iot-cyan-dark);
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.28s var(--ease-soft), background 0.25s ease, color 0.25s ease;
+}
+
+.faq-item.is-open .faq-plus {
+  transform: rotate(45deg);
+  background: var(--iot-cyan);
+  color: var(--white);
+}
+
+.faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s var(--ease-soft);
+}
+
+.faq-item.is-open .faq-body { grid-template-rows: 1fr; }
+
+.faq-body__inner { overflow: hidden; }
+
+.faq-body__inner p {
+  padding: 0 22px 20px;
+  font-size: 0.93rem;
+  color: var(--ink-600);
+}
+
+/* ==========================================================================
+   10. IOT DIAGONAL WATERMARKED CONTACT BAND
+   ========================================================================== */
+.contact-band {
+  background: linear-gradient(-331deg, #ffffff 27%, #b6e6ef 98%);
+  overflow: hidden;
+}
+
+.contact-watermark {
+  position: absolute;
+  bottom: -14px;
+  left: -18px;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 10vw, 8.5rem);
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.45);
+  transform: rotate(-8deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+.contact-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 26px;
+  align-items: stretch;
+}
+
+.contact-card {
+  background: var(--white);
+  border-radius: 22px;
+  padding: 30px 28px;
+  box-shadow: 0 10px 26px rgba(41, 69, 99, 0.1);
+}
+
+.contact-card__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--iot-navy);
+  margin-bottom: 18px;
+}
+
+.contact-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+}
+
+.form-group--span2 { grid-column: 1 / -1; }
+
+.office-list {
+  display: grid;
+  gap: 16px;
+}
+
+.office-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.office-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+.office-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--iot-ice-soft);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.office-item strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--iot-navy);
+  margin-bottom: 2px;
+}
+
+.office-item p { font-size: 0.86rem; color: var(--ink-600); }
+
+.mini-countdown {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.mini-countdown span {
+  background: var(--iot-navy);
+  color: var(--white);
+  font-size: 0.78rem;
+  padding: 5px 10px;
+  border-radius: 9px;
+}
+
+.mini-countdown strong {
+  display: inline;
+  color: var(--iot-amber);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   11. IOT NAVY FOOTER (#294563) + STICKY BAR + SCROLL-TOP + MODAL
+   ========================================================================== */
+.site-footer {
+  background: var(--iot-navy);
+  color: #eaecef;
+  padding: 48px 0 30px;
+  font-size: 0.88rem;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr 1fr;
+  gap: 32px;
+  padding-bottom: 28px;
+  border-bottom: 2px solid #546a82;
+  margin-bottom: 20px;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.footer-brand span { color: var(--iot-cyan); }
+
+.footer-about { color: rgba(234, 236, 239, 0.84); }
+
+.footer-col h4 {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.footer-col a { color: rgba(234, 236, 239, 0.84); transition: color 0.2s ease; }
+.footer-col a:hover { color: var(--iot-amber); }
+
+.footer-disclaimer {
+  font-size: 0.82rem;
+  color: rgba(234, 236, 239, 0.78);
+  line-height: 1.6;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: rgba(234, 236, 239, 0.65);
+}
+
+/* Scroll Top FAB */
+.scroll-top-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 84px;
+  z-index: 88;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--grad-navy);
+  color: var(--white);
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-soft);
+}
+
+.scroll-top-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Sticky Bottom Bar (Desktop Floating Pill, Mobile Full-Width Safe Bar) */
+.sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-soft);
+  box-shadow: 0 -8px 24px rgba(41, 69, 99, 0.1);
+  padding: 10px 12px;
+}
+
+@media (min-width: 1025px) {
+  .sticky-bar {
+    left: 50%;
+    right: auto;
+    bottom: 16px;
+    transform: translateX(-50%);
+    width: min(540px, calc(100vw - 40px));
+    border: 1px solid rgba(50, 180, 200, 0.35);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 14px 34px rgba(41, 69, 99, 0.16);
+    padding: 8px 10px;
+  }
+}
+
+.sticky-bar__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.38fr;
+  gap: 8px;
+}
+
+.sticky-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+}
+
+.sticky-btn--call { background: var(--iot-ice); color: var(--iot-navy); }
+.sticky-btn--zalo { background: #e8f3ff; color: #155bc0; }
+.sticky-btn--cta { background: var(--grad-amber); color: var(--white); }
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(23, 38, 54, 0.65);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.is-open { display: flex; }
+
+.modal__box {
+  background: var(--white);
+  border-radius: 24px;
+  max-width: 520px;
+  width: 100%;
+  padding: 32px 26px;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  animation: panelFade 0.28s var(--ease-soft);
+}
+
+@keyframes panelFade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--iot-ice-soft);
+  color: var(--iot-navy);
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.modal__check {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--iot-ice);
+  color: var(--iot-cyan-dark);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 14px;
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+
+.modal__title {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--iot-navy);
+  margin-bottom: 10px;
+}
+
+.modal__summary {
+  font-size: 0.94rem;
+  color: var(--ink-600);
+  margin-bottom: 22px;
+}
+
+.modal__actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero__showcase-grid,
+  .breakthrough-card,
+  .tutor-showcase,
+  .faq-split,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .goal-steps-grid,
+  .materials-grid,
+  .courses-grid,
+  .feedback-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 767px) {
+  .section { padding: 54px 0; }
+  .hero { padding: 34px 0 48px; }
+  .iot-amber-pill, .brand__tagline { display: none; }
+  .header-contact-pill { padding: 7px 12px; font-size: 0.76rem; }
+
+  .main-nav__links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 8px 4px;
+    scrollbar-width: none;
+  }
+  .main-nav__links::-webkit-scrollbar { display: none; }
+
+  .section-caption--hz::before,
+  .section-caption--hz::after { display: none; }
+
+  .hero-visual-card__media { min-height: 360px; }
+  .hero-visual-card__stats { gap: 6px; left: 10px; right: 10px; bottom: 10px; }
+  .glass-stat { padding: 9px 6px; }
+  .glass-stat__num { font-size: 1.05rem; }
+  .glass-stat__label { font-size: 0.68rem; }
+
+  .goal-steps-grid,
+  .materials-grid,
+  .courses-grid,
+  .feedback-grid,
+  .stats-banner,
+  .compare-grid,
+  .contact-form-grid,
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .materials-wrapper { padding: 36px 16px 32px; }
+  .materials-wrapper__tilt { transform: none; border-radius: 24px; }
+
+  .breakthrough-card { padding: 22px 18px; }
+  .breakthrough-top { flex-direction: column; align-items: flex-start; }
+
+  .feedback-showcase { padding: 26px 16px 22px; border-radius: 24px; }
+  .contact-card { padding: 22px 18px; }
+  .tutor-card { max-width: 300px; margin: 0 auto; }
+
+  .scroll-top-btn { right: 14px; bottom: 76px; width: 40px; height: 40px; }
+  .sticky-btn { font-size: 0.74rem; padding: 10px 6px; }
+}
