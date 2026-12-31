@@ -15,7 +15,8 @@ const SITE_CONFIG = {
   // Dán YouTube Shorts ID thật (VD: "dQw4w9WgXcQ") để phát trực tiếp trong khung 9:16
   youtubeVideoId: "",
 
-  // Dán URL Google Apps Script Web App để tự động lưu đơn về Google Sheets
+  // Dán URL Google Apps Script Web App (https://script.google.com/macros/s/.../exec)
+  // Xem hướng dẫn nhanh trong file google-apps-script.gs của dự án
   googleSheetWebhookUrl: "",
 
   countdownHours: 6,
@@ -344,7 +345,8 @@ function initLeadForms() {
         course: String(formData.get("course") || ""),
         note: String(formData.get("note") || "").trim(),
         sourceForm: form.id,
-        submittedAt: new Date().toLocaleString("vi-VN"),
+        pageUrl: window.location.href,
+        submittedAt: new Date().toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" }),
       };
 
       if (!payload.name) {
@@ -354,7 +356,7 @@ function initLeadForms() {
       }
 
       if (!/^(0|\+84)\d{8,10}$/.test(payload.phone)) {
-        alert("Vui lòng nhập đúng số điện thoại (ví dụ: 0912345678) để cô Loan gửi Sổ tay PDF qua Zalo nhé!");
+        alert("Vui lòng nhập đúng số điện thoại (ví dụ: 0912345678) để cô Loan liên hệ qua Zalo hoặc điện thoại nhé!");
         form.querySelector('input[name="phone"]')?.focus();
         return;
       }
@@ -362,32 +364,36 @@ function initLeadForms() {
       const submitBtn = form.querySelector('button[type="submit"]');
       const originalHtml = submitBtn.innerHTML;
       submitBtn.disabled = true;
-      submitBtn.textContent = "Đang gửi thông tin...";
+      submitBtn.textContent = "Đang lưu thông tin...";
 
       try {
+        // Luôn lưu bản dự phòng trên trình duyệt
+        const saved = JSON.parse(localStorage.getItem("co_loan_day_toan_demo_leads") || "[]");
+        saved.push(payload);
+        localStorage.setItem("co_loan_day_toan_demo_leads", JSON.stringify(saved));
+
+        // Đẩy trực tiếp về Google Sheets qua Google Apps Script Web App (text/plain tránh lỗi CORS preflight)
         if (SITE_CONFIG.googleSheetWebhookUrl) {
           await fetch(SITE_CONFIG.googleSheetWebhookUrl, {
             method: "POST",
             mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
+            keepalive: true,
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(payload),
           });
-        } else {
-          const saved = JSON.parse(localStorage.getItem("co_loan_day_toan_demo_leads") || "[]");
-          saved.push(payload);
-          localStorage.setItem("co_loan_day_toan_demo_leads", JSON.stringify(saved));
         }
 
         if (summaryEl) {
           summaryEl.innerHTML = `
             Cảm ơn <strong>${escapeHtml(payload.name)}</strong>!<br/>
-            Cô Loan đã ghi nhận số Zalo <strong>${escapeHtml(payload.phone)}</strong> và sẽ gửi tặng <strong>PDF Sổ tay công thức Toán 10–11–12</strong> cùng tư vấn lộ trình <strong>${escapeHtml(payload.course)}</strong>.
+            Thông tin đăng ký của bạn (SĐT/Zalo: <strong>${escapeHtml(payload.phone)}</strong> — <em>${escapeHtml(payload.course)}</em>) đã được ghi nhận.<br/><br/>
+            <strong>Cô Loan sẽ gửi tài liệu và liên hệ lại với bạn qua Zalo hoặc điện thoại trong vòng 24 giờ tới!</strong>
           `;
         }
         form.reset();
         successModal?.classList.add("is-open");
       } catch (err) {
-        alert("Có lỗi kết nối, vui lòng thử lại sau ít giây nhé!");
+        alert("Có lỗi kết nối, bạn vui lòng thử bấm gửi lại sau ít giây nhé!");
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalHtml;
